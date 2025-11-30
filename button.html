@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <title> DOM Manipulation </title>
+</head>
+<body>
+    <h1> Basic DOM Manipulation</h1>
+    <ul id="itemlist">
+        <li> Item 1 </li>
+        <li> Item 2 </li>
+        <li> Item 3 </li>
+    </ul>
+    <button id ="addBtn">Add Item </button>
+    <script>
+        let list = document.getElementById("itemlist");
+        let button = document.getElementById("#addBtn");
+        button.addEventListener("click", function() {
+            let count = list.children.length + 1;
+        let newItem = document.createElement("li");
+    newItem.textContent = "New Item " + count;
+    if (count % 2 !==0) {
+        newItem.style.fontWeight = "bold";
+        newItem.style.color = "blue";
+    } else {
+        newItem.style.fontStyle = "italic";
+        newItem.style.color = "red"
+    }
+    list.appendChild(newItem);
+});
+    </script>
+</body>
+</html>
